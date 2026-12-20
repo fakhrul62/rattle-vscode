@@ -10,6 +10,10 @@ on:
 jobs:
   publish:
     runs-on: ubuntu-latest
+    # At the job's level, so that each step's `if` can see whether its token is set.
+    env:
+      VSCE_PAT: ${{ secrets.VSCE_PAT }}
+      OVSX_PAT: ${{ secrets.OVSX_PAT }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -20,12 +24,11 @@ jobs:
       - name: VS Code Marketplace
         if: env.VSCE_PAT != ''
         run: npx vsce publish --packagePath rattle.vsix
-        env:
-          VSCE_PAT: ${{ secrets.VSCE_PAT }}
       - name: Open VSX
         if: env.OVSX_PAT != ''
         run: |
           npx --yes ovsx create-namespace fakhrul62 -p "$OVSX_PAT" || true
           npx --yes ovsx publish rattle.vsix -p "$OVSX_PAT"
-        env:
-          OVSX_PAT: ${{ secrets.OVSX_PAT }}
+      - name: Say what was skipped
+        if: env.VSCE_PAT == '' || env.OVSX_PAT == ''
+        run: echo "A store was skipped because its token is not set. See PUBLISHING.md." >> "$GITHUB_STEP_SUMMARY"

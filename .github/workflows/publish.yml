@@ -1,0 +1,31 @@
+name: publish
+
+# Publishes the extension to the VS Code Marketplace and to Open VSX (for VSCodium, Cursor, Windsurf and
+# others) when a release is published. Needs the secrets VSCE_PAT and OVSX_PAT: see PUBLISHING.md.
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci
+      - run: npx vsce package --out rattle.vsix
+      - name: VS Code Marketplace
+        if: env.VSCE_PAT != ''
+        run: npx vsce publish --packagePath rattle.vsix
+        env:
+          VSCE_PAT: ${{ secrets.VSCE_PAT }}
+      - name: Open VSX
+        if: env.OVSX_PAT != ''
+        run: |
+          npx --yes ovsx create-namespace fakhrul62 -p "$OVSX_PAT" || true
+          npx --yes ovsx publish rattle.vsix -p "$OVSX_PAT"
+        env:
+          OVSX_PAT: ${{ secrets.OVSX_PAT }}

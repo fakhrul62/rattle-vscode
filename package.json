@@ -1,8 +1,8 @@
 {
   "name": "rattle-lang-community",
   "displayName": "Rattle & AnTT Language Support (Community)",
-  "description": "Syntax highlighting, brackets, comments and snippets for Rattle (.rt) and AnTT (.antt). Contract clauses are highlighted as AnTT. Unofficial community extension.",
-  "version": "0.1.0",
+  "description": "Rattle (.rt) and AnTT (.antt) support: syntax highlighting with contracts highlighted as AnTT, snippets, and AnTT's language server for proof errors, goals, hover and go-to-definition. Unofficial.",
+  "version": "0.2.0",
   "publisher": "fakhrul62",
   "license": "Apache-2.0",
   "repository": {
@@ -72,16 +72,44 @@
         "language": "antt",
         "path": "./snippets/antt.json"
       }
-    ]
+    ],
+    "commands": [
+      {
+        "command": "antt.restartLanguageServer",
+        "title": "Restart Language Server",
+        "category": "AnTT"
+      }
+    ],
+    "configuration": {
+      "title": "AnTT",
+      "properties": {
+        "antt.path": {
+          "type": "string",
+          "default": "",
+          "scope": "machine-overridable",
+          "markdownDescription": "The `antt` executable. Empty means `antt` on `PATH`, or `~/.local/bin/antt`. Get it from [rattle-dev's releases](https://github.com/fakhrul62/rattle-dev/releases)."
+        },
+        "antt.languageServer.enable": {
+          "type": "boolean",
+          "default": true,
+          "markdownDescription": "Run `antt lsp` for `.antt` files: errors and goals, semantic highlighting, hover, go-to-definition and formatting."
+        }
+      }
+    }
   },
   "scripts": {
+    "build": "esbuild src/extension.js --bundle --platform=node --target=node18 --external:vscode --outfile=dist/extension.js --minify --metafile=dist/meta.json && node scripts/notices.js",
+    "vscode:prepublish": "npm run build",
     "test": "node test/snapshots.js && node test/corpus.js",
     "test:corpus": "node test/corpus.js",
     "test:snapshots": "node test/snapshots.js",
+    "test:lsp": "node test/lsp.js",
     "package": "vsce package"
   },
   "devDependencies": {
+    "@vscode/test-electron": "^4.0.0",
     "@vscode/vsce": "^3.2.0",
+    "esbuild": "^0.28.2",
     "vscode-oniguruma": "^2.0.1",
     "vscode-textmate": "^9.1.0"
   },
@@ -93,5 +121,15 @@
   "bugs": {
     "url": "https://github.com/fakhrul62/rattle-vscode/issues"
   },
-  "homepage": "https://github.com/fakhrul62/rattle-vscode#readme"
+  "homepage": "https://github.com/fakhrul62/rattle-vscode#readme",
+  "dependencies": {
+    "vscode-languageclient": "^9.0.1"
+  },
+  "main": "./dist/extension.js",
+  "activationEvents": [
+    "onLanguage:antt"
+  ],
+  "extensionKind": [
+    "workspace"
+  ]
 }

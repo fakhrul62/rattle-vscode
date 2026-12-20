@@ -1,0 +1,16 @@
+from std.Nat use suc, zero, ℕ
+from std.Path use refl, ◌≡◌
+
+pub two : ℕ
+two = suc (suc zero)
+
+pub two_is_two : two ≡ suc (suc zero)
+unfolding two
+two_is_two = refl
+
+pub open_goal : ℕ
+open_goal = ?
+
+pub wrong : two ≡ zero
+unfolding two
+wrong = refl

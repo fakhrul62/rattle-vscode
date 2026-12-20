@@ -8,7 +8,7 @@ on:
     - cron: '0 6 * * 1'
 
 jobs:
-  test:
+  grammars:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -20,6 +20,29 @@ jobs:
         run: git clone --depth 1 https://github.com/anthropics/rattle ../upstream
       - run: npm run test:snapshots
       - run: node test/corpus.js ../upstream --rt-only
+
+  language-server:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci
+      - name: Install antt
+        run: curl -fsSL https://raw.githubusercontent.com/fakhrul62/rattle-dev/main/install-antt.sh | sh
+      - run: node test/lsp.js ~/.local/bin/antt ~/.local/share/antt/lib
+
+  vscode:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci
+      - run: npm run build
+      - run: xvfb-run -a node test/vscode/run.js
       - run: npx vsce package
       - uses: actions/upload-artifact@v4
         with:

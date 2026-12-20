@@ -1,5 +1,10 @@
 test/**
+src/**
 node_modules/**
 .github/**
 *.vsix
 .gitignore
+.gitattributes
+.vscode-test/**
+PUBLISHING.md
+scripts/**

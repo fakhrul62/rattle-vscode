@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.0
+
+- AnTT's language server for `.antt` files: errors and goals as you type, semantic highlighting, hover, go to definition and formatting. It starts `antt lsp`, from `antt.path` or `PATH`.
+- Runs on the workspace side, so it works in WSL, dev containers and Codespaces.
+- Without `antt`, one message with a link to a prebuilt download, and a "Don't show again".
+
 ## 0.1.0
 
 - First release.

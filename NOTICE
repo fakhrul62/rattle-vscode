@@ -13,3 +13,6 @@ The Rattle grammar (syntaxes/rattle.tmLanguage.json) was written for this projec
 list follows rattle/compiler/syntax/src/keyword.rt, and its test fixture quotes short examples
 from rattle/docs/GUIDE.md, rattle/docs/REFERENCE.md and rattle/tests/programs in that repository
 (Copyright 2026 Anthropic PBC, Apache License 2.0).
+
+dist/extension.js bundles vscode-languageclient and the packages it uses, under their own licenses,
+which THIRD_PARTY_NOTICES.md reproduces.

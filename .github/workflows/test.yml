@@ -1,0 +1,27 @@
+name: test
+
+on:
+  push:
+  pull_request:
+  schedule:
+    # Weekly, to notice when upstream Rattle changes its syntax.
+    - cron: '0 6 * * 1'
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci
+      - name: Fetch anthropics/rattle
+        run: git clone --depth 1 https://github.com/anthropics/rattle ../upstream
+      - run: npm run test:snapshots
+      - run: node test/corpus.js ../upstream --rt-only
+      - run: npx vsce package
+      - uses: actions/upload-artifact@v4
+        with:
+          name: vsix
+          path: '*.vsix'

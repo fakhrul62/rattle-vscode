@@ -1,0 +1,107 @@
+{
+  "Function with a contract": {
+    "prefix": "fnc",
+    "description": "A function with requires and ensures clauses (the clause text is AnTT)",
+    "body": [
+      "pub fn ${1:name}(${2:x: u8}) -> ${3:u8}",
+      "    requires { ${4:x < 100} }",
+      "    ensures { ${5:result ≡ x} }",
+      "{",
+      "    $0",
+      "}"
+    ]
+  },
+  "Total function": {
+    "prefix": "fntotal",
+    "description": "A function that never panics and always ends",
+    "body": [
+      "#[total]",
+      "pub fn ${1:name}(${2:x: u8}) -> ${3:u8}",
+      "    ensures { ${4:result ≡ x} }",
+      "{",
+      "    $0",
+      "}"
+    ]
+  },
+  "Mutable borrow contract": {
+    "prefix": "fnmut",
+    "description": "A method whose contract relates self.old and self.new",
+    "body": [
+      "pub fn ${1:name}(&mut self, ${2:value: T})",
+      "    ensures { self.new ≡ ${3:self.old ++ [ value ]} }",
+      "{",
+      "    $0",
+      "}"
+    ]
+  },
+  "IO contract": {
+    "prefix": "fnio",
+    "description": "A function with io clauses, as in tests/programs/cat",
+    "body": [
+      "fn ${1:name}() -> Result<(), Errno>",
+      "    requires io { ${2:io.old ≡ []} }",
+      "    always io { ${3:⊤} }",
+      "    ensures io { ${4:⊤} }",
+      "{",
+      "    $0",
+      "}"
+    ]
+  },
+  "requires clause": {
+    "prefix": "req",
+    "body": ["requires { $0 }"]
+  },
+  "ensures clause": {
+    "prefix": "ens",
+    "body": ["ensures { $0 }"]
+  },
+  "Named ensures clause": {
+    "prefix": "ensn",
+    "description": "A named clause; a caller sees it as .ensures.NAME",
+    "body": ["ensures ${1:name} { $0 }"]
+  },
+  "panics_only_if clause": {
+    "prefix": "panics",
+    "body": ["panics_only_if { ${1:⊥} }"]
+  },
+  "total_if clause": {
+    "prefix": "totalif",
+    "body": ["total_if { $0 }"]
+  },
+  "Struct with an invariant": {
+    "prefix": "structinv",
+    "description": "A struct whose ghost field states an invariant",
+    "body": [
+      "#[derive(Drop)]",
+      "pub struct ${1:Name} {",
+      "    ${2:n}: ${3:u8},",
+      "    ghost ${4:invariant}: { ${5:n % 2 ≡ 0} },",
+      "}"
+    ]
+  },
+  "Model impl": {
+    "prefix": "implmodel",
+    "description": "What contracts see of a type",
+    "body": [
+      "impl Model for ${1:Name} {",
+      "    ghost Value = { ${2:ℕ} };",
+      "    ghost ${1:Name} = { ${3:λ n. n} };",
+      "}"
+    ]
+  },
+  "ghost import": {
+    "prefix": "ghostuse",
+    "description": "Import AnTT names for this file's clauses",
+    "body": ["ghost { from ${1:Rattle.CRATE.specs} use ${2:name} };"]
+  },
+  "prove!": {
+    "prefix": "prove",
+    "description": "State a fact once; later goals get it as known.prove",
+    "body": ["prove! { $0 };"]
+  },
+  "Rust dialect": {
+    "prefix": "dialect",
+    "description": "Start without contracts: overflow and bad indices panic",
+    "body": ["#![dialect(Rust)]"]
+  }
+}

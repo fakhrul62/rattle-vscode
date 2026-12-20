@@ -1,0 +1,97 @@
+{
+  "name": "rattle-lang-community",
+  "displayName": "Rattle & AnTT Language Support (Community)",
+  "description": "Syntax highlighting, brackets, comments and snippets for Rattle (.rt) and AnTT (.antt). Contract clauses are highlighted as AnTT. Unofficial community extension.",
+  "version": "0.1.0",
+  "publisher": "fakhrul62",
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/fakhrul62/rattle-vscode"
+  },
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "categories": [
+    "Programming Languages",
+    "Snippets"
+  ],
+  "keywords": [
+    "rattle",
+    "antt",
+    "formal verification",
+    "proof assistant",
+    "dependent types"
+  ],
+  "contributes": {
+    "languages": [
+      {
+        "id": "rattle",
+        "aliases": [
+          "Rattle",
+          "rattle"
+        ],
+        "extensions": [
+          ".rt"
+        ],
+        "configuration": "./language-configuration.rattle.json"
+      },
+      {
+        "id": "antt",
+        "aliases": [
+          "AnTT",
+          "antt"
+        ],
+        "extensions": [
+          ".antt"
+        ],
+        "configuration": "./language-configuration.antt.json"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "rattle",
+        "scopeName": "source.rattle",
+        "path": "./syntaxes/rattle.tmLanguage.json",
+        "embeddedLanguages": {
+          "meta.embedded.block.antt": "antt"
+        }
+      },
+      {
+        "language": "antt",
+        "scopeName": "source.antt",
+        "path": "./syntaxes/antt.tmLanguage.json"
+      }
+    ],
+    "snippets": [
+      {
+        "language": "rattle",
+        "path": "./snippets/rattle.json"
+      },
+      {
+        "language": "antt",
+        "path": "./snippets/antt.json"
+      }
+    ]
+  },
+  "scripts": {
+    "test": "node test/snapshots.js && node test/corpus.js",
+    "test:corpus": "node test/corpus.js",
+    "test:snapshots": "node test/snapshots.js",
+    "package": "vsce package"
+  },
+  "devDependencies": {
+    "@vscode/vsce": "^3.2.0",
+    "vscode-oniguruma": "^2.0.1",
+    "vscode-textmate": "^9.1.0"
+  },
+  "icon": "images/icon.png",
+  "galleryBanner": {
+    "color": "#1f2a44",
+    "theme": "dark"
+  },
+  "bugs": {
+    "url": "https://github.com/fakhrul62/rattle-vscode/issues"
+  },
+  "homepage": "https://github.com/fakhrul62/rattle-vscode#readme"
+}

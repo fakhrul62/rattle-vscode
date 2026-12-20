@@ -1,0 +1,59 @@
+{
+  "Proof file header": {
+    "prefix": "proofs",
+    "description": "The two lines that start a Rattle proof file (the name after mod is `proofs` in Lib.antt)",
+    "body": [
+      "from RattleGenerated.Prelude use ThisTarget",
+      "mod ${1:proofs} ⦃this_target : ThisTarget⦄ where",
+      "",
+      "use Rattle.${2:CRATE}.crate.needs as needs",
+      "",
+      "$0"
+    ]
+  },
+  "Proof of a function's goals": {
+    "prefix": "answer",
+    "description": "A value of the generated needs record, one field per goal",
+    "body": [
+      "pub ${1:name} {𝓁} : needs.${1:name}-needs {𝓁}",
+      "${1:name} = record { ${2:returns} = λ known. ${3:?} }"
+    ]
+  },
+  "Invariants file header": {
+    "prefix": "invariants",
+    "description": "proofs/Invariants.antt: loop invariants, measures and ghost arguments",
+    "body": [
+      "from RattleGenerated.Prelude use ThisTarget",
+      "mod invariants ⦃this_target : ThisTarget⦄ where",
+      "",
+      "from Rattle.${1:CRATE}.crate.given use ${2:name}-given",
+      "",
+      "abbrev pub ${2:name} {𝓁} : ${2:name}-given {𝓁, _}",
+      "${2:name} = record {",
+      "  loop-${3:x} = λ now. ${4:?};",
+      "}"
+    ]
+  },
+  "Default tactic": {
+    "prefix": "defaulttactic",
+    "description": "In proofs/Lib.antt: try this tactic on every goal you have not answered",
+    "body": ["pub from Rattle.core.specs.Lemmas.Auto use auto as default_tactic"]
+  },
+  "abbrev definition": {
+    "prefix": "abbrev",
+    "description": "A definition that proofs can see through",
+    "body": [
+      "abbrev pub ${1:name} : ${2:ℕ → ℕ}",
+      "${1:name} ${3:x} = ${4:x}"
+    ]
+  },
+  "elim": {
+    "prefix": "elim",
+    "body": ["elim ${1:e} [ ${2:inl way} ↦ ${3:grind_qf} | ${4:inr way} ↦ ${5:grind_qf} ]"]
+  },
+  "Probe hole": {
+    "prefix": "probe",
+    "description": "A hole that also reports whether e fits",
+    "body": ["{! ${1:e} !}"]
+  }
+}

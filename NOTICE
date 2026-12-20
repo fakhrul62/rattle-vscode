@@ -1,0 +1,15 @@
+Rattle & AnTT Language Support (Community)
+Copyright 2026 fakhrul62
+
+This is an unofficial community project. It is not made, endorsed or supported by Anthropic PBC.
+"Rattle" and "AnTT" refer to the languages published at https://github.com/anthropics/rattle.
+
+syntaxes/antt.tmLanguage.json is copied unchanged from antt/editors/antt.tmLanguage.json in
+https://github.com/anthropics/rattle (commit 3237c1496, "Initial release").
+  Copyright 2026 Anthropic PBC
+  Licensed under the Apache License, Version 2.0.
+
+The Rattle grammar (syntaxes/rattle.tmLanguage.json) was written for this project. Its keyword
+list follows rattle/compiler/syntax/src/keyword.rt, and its test fixture quotes short examples
+from rattle/docs/GUIDE.md, rattle/docs/REFERENCE.md and rattle/tests/programs in that repository
+(Copyright 2026 Anthropic PBC, Apache License 2.0).
